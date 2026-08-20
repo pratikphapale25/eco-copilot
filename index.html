@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoCopilot AI - working ESG and carbon compliance copilot for Indian MSMEs">
+  <title>EcoCopilot AI | ESG made practical</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="runtime.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">e</span><span>EcoCopilot</span><b>AI</b></div>
+      <div class="workspace"><span class="avatar">AS</span><div><small>WORKSPACE</small><strong>Aranya Studios</strong></div><span class="chevron">v</span></div>
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>*</span>Overview</button>
+        <button class="nav-item" data-view="documents"><span>#</span>Documents <em id="doc-count">6</em></button>
+        <button class="nav-item" data-view="analytics"><span>o</span>Analytics</button>
+        <button class="nav-item" data-view="reports"><span>=</span>Reports</button>
+        <button class="nav-item" data-view="copilot"><span>*</span>AI Copilot <i>Live</i></button>
+      </nav>
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Workspace navigation">
+        <button class="nav-item" data-view="facilities"><span>H</span>Facilities</button>
+        <button class="nav-item" data-view="suppliers"><span>@</span>Suppliers</button>
+        <button class="nav-item" data-view="settings"><span>O</span>Settings</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="help"><span>?</span><div><strong>Need help?</strong><small>Read the local README</small></div></div>
+        <div class="profile"><span class="avatar owner">RM</span><div><strong>Rohan Mehta</strong><small>Owner</small></div><span>...</span></div>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <button class="menu-button" aria-label="Open menu">Menu</button>
+        <div class="crumb">Overview <span>/</span> <b>Dashboard</b></div>
+        <div class="header-actions"><button class="icon-button" aria-label="Search">Q</button><button class="icon-button has-dot" aria-label="Notifications">!</button><button class="period" id="period-button">FY 2025-26 <span>v</span></button></div>
+      </header>
+
+      <section id="overview" class="view active-view">
+        <div class="page-title">
+          <div><p class="eyebrow">LIVE ESG WORKSPACE</p><h1>Good morning, Rohan <span>*</span></h1><p class="subcopy">Your dashboard is calculated from records stored in this local workspace.</p></div>
+          <button class="primary" data-view="documents">Upload documents</button>
+        </div>
+        <div class="server-banner" id="server-banner" hidden><span>!</span><p><strong>Local app server is not connected.</strong> Run <code>npm start</code>, then open <code>http://localhost:4173</code> for uploads, data storage and report downloads.</p></div>
+        <div class="notice"><div class="notice-icon">OK</div><div><strong>Your ESG workspace is ready</strong><p>Upload bills, review extracted data, then generate an audit-friendly PDF.</p></div><button class="quiet" data-view="reports">Go to reports &rarr;</button></div>
+
+        <div class="metric-grid">
+          <article class="metric-card"><div class="card-head"><span>Total emissions</span><button aria-label="Metric options">...</button></div><div class="metric"><strong id="total-emissions">37.35</strong><span>tCO2e</span></div><div class="change good">Live total <small>from uploaded records</small></div><svg class="sparkline" viewBox="0 0 260 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 33 C20 29 33 40 52 31 S80 23 100 29 S129 13 152 23 S181 33 201 19 S227 14 260 5" fill="none" stroke="#38b879" stroke-width="2.5"/><path d="M0 48 L0 33 C20 29 33 40 52 31 S80 23 100 29 S129 13 152 23 S181 33 201 19 S227 14 260 5 L260 48Z" fill="url(#grad1)"/></svg></article>
+          <article class="metric-card"><div class="card-head"><span>ESG performance</span><button aria-label="Metric options">...</button></div><div class="score-row"><div class="score-ring"><b id="esg-score">61</b></div><div><strong class="score-word" id="score-word">Building</strong><p id="score-copy">Based on verified data</p></div></div><div class="progress"><i id="score-progress" style="width:61%"></i></div><small class="hint" id="score-hint">Keep documents current to improve this score</small></article>
+          <article class="metric-card"><div class="card-head"><span>Electricity use</span><button aria-label="Metric options">...</button></div><div class="metric"><strong id="electricity-use">38,420</strong><span>kWh</span></div><div class="change good">Bill data verified <small>this reporting cycle</small></div><div class="bars"><i style="height:29%"></i><i style="height:48%"></i><i style="height:37%"></i><i style="height:63%"></i><i style="height:45%"></i><i style="height:76%"></i><i style="height:59%"></i><i class="latest" style="height:88%"></i></div></article>
+          <article class="metric-card"><div class="card-head"><span>Reporting readiness</span><button aria-label="Metric options">...</button></div><div class="metric"><strong id="readiness">45</strong><span>%</span></div><div class="readiness"><span class="complete" id="verified-count">5 verified</span><span id="review-count">1 in review</span></div><button class="text-link" data-view="reports">Review report status &rarr;</button></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel emissions"><div class="panel-head"><div><h2>Emissions over time</h2><p>Carbon footprint by source</p></div><div class="legend"><span><i class="electric"></i>Electricity</span><span><i class="fuel"></i>Fuel</span><span><i class="travel"></i>Transport</span></div><button class="select">Last 6 months</button></div><div class="chart-wrap"><div class="y-axis"><span>30t</span><span>20t</span><span>10t</span><span>0</span></div><svg class="area-chart" viewBox="0 0 620 210" preserveAspectRatio="none" aria-label="Illustrative emissions chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#276b4e" stop-opacity=".25"/><stop offset="1" stop-color="#276b4e" stop-opacity="0"/></linearGradient></defs><path class="grid-lines" d="M0 12H620 M0 76H620 M0 140H620 M0 204H620"/><path d="M0 145 C35 132 47 148 83 120 S132 122 166 92 S210 91 248 111 S299 123 333 102 S383 62 415 75 S461 93 500 54 S562 71 620 28 L620 204 L0 204Z" fill="url(#area)"/><path d="M0 145 C35 132 47 148 83 120 S132 122 166 92 S210 91 248 111 S299 123 333 102 S383 62 415 75 S461 93 500 54 S562 71 620 28" fill="none" stroke="#276b4e" stroke-width="3"/><path d="M0 175 C53 166 89 172 132 158 S204 162 248 149 S301 151 333 141 S379 138 415 131 S467 147 500 117 S561 123 620 101" fill="none" stroke="#e7a538" stroke-width="3"/><path d="M0 187 C43 180 89 183 132 175 S205 181 248 170 S296 176 333 165 S382 174 415 161 S468 166 500 150 S565 157 620 138" fill="none" stroke="#68a8c9" stroke-width="3"/><circle cx="620" cy="28" r="5" fill="#fff" stroke="#276b4e" stroke-width="3"/></svg><div class="x-axis"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div></div><div class="chart-footer"><span><b id="chart-total">37.35 tCO2e</b> current measured total</span><span class="good">Calculated from your records</span></div></article>
+          <article class="panel breakdown"><div class="panel-head"><div><h2>Emission breakdown</h2><p>Current reporting cycle</p></div><button class="dots" aria-label="Chart options">...</button></div><div class="donut-row"><div class="donut" id="emission-donut"><div><b id="donut-total">37.35</b><span>tCO2e</span></div></div><div class="break-list"><p><i class="electric"></i><span>Electricity</span><b id="electricity-share">73%</b></p><p><i class="fuel"></i><span>Fuel &amp; heating</span><b id="fuel-share">10%</b></p><p><i class="travel"></i><span>Transport</span><b id="transport-share">14%</b></p><p><i class="waste"></i><span>Waste</span><b id="waste-share">3%</b></p></div></div><button class="wide-link" data-view="analytics">Explore detailed analytics <span>&rarr;</span></button></article>
+        </div>
+
+        <div class="bottom-grid"><article class="panel insights"><div class="panel-head"><div><h2>AI priorities</h2><p>Actions with the biggest near-term impact</p></div><button class="text-link" data-view="copilot">Ask Copilot &rarr;</button></div><div class="insight-list"><div><span class="badge sun">S</span><div><strong>Rooftop solar feasibility</strong><p>Review solar generation against the primary Scope 2 footprint.</p></div><button data-view="copilot">View plan &rarr;</button></div><div><span class="badge bolt">E</span><div><strong>Optimize dyeing unit motors</strong><p>Start with an energy-efficiency audit and motor load survey.</p></div><button data-view="copilot">View plan &rarr;</button></div><div><span class="badge truck">T</span><div><strong>Consolidate delivery records</strong><p>Track vehicle type, load and distance for better Scope 3 data.</p></div><button data-view="copilot">View plan &rarr;</button></div></div></article><article class="panel uploads"><div class="panel-head"><div><h2>Document centre</h2><p>Keep your reporting data current</p></div><button class="dots" aria-label="Document options">...</button></div><div class="upload-progress"><div><span>Current records</span><b id="docs-progress">5 verified &middot; 1 review</b></div><div class="progress"><i id="docs-progress-bar" style="width:45%"></i></div></div><div class="missing"><span>!</span><div><strong id="missing-title">1 document needs review</strong><p id="missing-copy">Check the water bill before generating a final report.</p></div><button data-view="documents">Review</button></div><button class="wide-link" data-view="documents">Go to document centre <span>&rarr;</span></button></article></div>
+      </section>
+
+      <section id="documents" class="view">
+        <div class="page-title"><div><p class="eyebrow">DATA INTAKE</p><h1>Document centre</h1><p class="subcopy">Upload bills and invoices. EcoCopilot stores them and calculates the related ESG data.</p></div><button class="primary" id="upload-trigger">Upload documents</button><input id="file-input" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.txt" hidden></div>
+        <div class="dropzone" id="dropzone"><span class="drop-icon">+</span><h2>Drop bills, invoices or receipts here</h2><p>PDF, PNG, JPG or TXT &middot; Up to 10 files at a time</p><button class="secondary" id="browse-button">Browse files</button></div>
+        <div class="doc-toolbar"><div class="filter">All documents <span>v</span></div><div class="search">Q <input id="document-search" placeholder="Search documents"></div></div>
+        <div class="document-table"><div class="table-row table-header"><span>DOCUMENT</span><span>TYPE</span><span>DATE</span><span>EXTRACTED DATA</span><span>STATUS</span></div><div id="document-rows"></div></div>
+      </section>
+
+      <section id="analytics" class="view">
+        <div class="page-title"><div><p class="eyebrow">PERFORMANCE DATA</p><h1>Analytics</h1><p class="subcopy">Explore the same data used by your dashboard and downloadable reports.</p></div><button class="secondary" id="csv-button">Download CSV</button></div>
+        <div class="analytics-cards"><article class="panel"><h2>Primary emission source</h2><div class="big-data" id="primary-source-value">27.20 <small>tCO2e</small></div><p id="primary-source-copy">Electricity is the largest measured source.</p><div class="progress"><i id="primary-source-progress" style="width:73%"></i></div></article><article class="panel"><h2>Recorded water use</h2><div class="big-data" id="water-use">118.0 <small>kL</small></div><p>Upload monthly water bills to build intensity trends.</p><div class="progress blue"><i style="width:72%"></i></div></article><article class="panel"><h2>Reporting readiness</h2><div class="big-data good-text" id="analytics-readiness">45% <small>ready</small></div><p id="analytics-readiness-copy">Resolve review items before final filing.</p><div class="progress orange"><i id="analytics-readiness-progress" style="width:45%"></i></div></article></div>
+        <article class="panel data-story"><div><p class="eyebrow">RECOMMENDATION</p><h2>Motor efficiency is your quickest win.</h2><p>Electricity is your primary measured source. A motor-efficiency audit and rooftop solar feasibility study are the best next actions.</p><button class="primary" data-view="copilot">Explore recommendation &rarr;</button></div><div class="story-graphic"><div class="story-line"></div><span>Jan</span><span>Mar</span><span>May</span><span>Jun</span><b>Focus<small>on Scope 2</small></b></div></article>
+      </section>
+
+      <section id="reports" class="view">
+        <div class="page-title"><div><p class="eyebrow">COMPLIANCE HUB</p><h1>Reports</h1><p class="subcopy">Generate an actual PDF built from the records stored in this workspace.</p></div><button class="primary" id="generate-report">Generate report</button></div>
+        <div class="report-grid"><article class="report-card featured"><span class="report-tag">LIVE PDF</span><div class="report-icon">R</div><h2>ESG performance report</h2><p>A four-page, audit-friendly sustainability report built from current workspace data.</p><div class="report-meta"><span id="report-document-count">6 source documents</span><span id="report-status">Ready to generate</span></div><button class="secondary" id="download-esg">Generate &amp; download PDF</button></article><article class="report-card"><div class="report-icon pale">B</div><h2>BRSR Core summary</h2><p>SEBI-aligned business responsibility and sustainability disclosure.</p><div class="report-meta"><span id="brsr-readiness">45% data ready</span></div><button class="text-link" data-view="documents">Review data quality &rarr;</button></article><article class="report-card"><div class="report-icon pale blue-icon">G</div><h2>GHG inventory</h2><p>Document-level Scope 1, 2 and selected Scope 3 records.</p><div class="report-meta"><span>Current workspace data</span></div><button class="text-link" id="download-ghg">Download CSV &rarr;</button></article></div>
+        <section class="report-history"><div class="panel-head"><div><h2>Generated reports</h2><p>Download a previous PDF or create a fresh version.</p></div></div><div id="report-history-list"><p class="empty-state">No reports generated yet.</p></div></section>
+        <div class="roadmap"><div><span class="badge sun">S</span><div><p class="eyebrow">YOUR REDUCTION ROADMAP</p><h2>Focus on electricity and verify all supporting documents.</h2><p>EcoCopilot applies the same data to your dashboard, CSV and reports.</p></div></div><button class="primary" data-view="copilot">View roadmap &rarr;</button></div>
+      </section>
+
+      <section id="copilot" class="view copilot-view">
+        <div class="page-title"><div><p class="eyebrow">CONTEXT-AWARE ASSISTANT</p><h1>EcoCopilot <span>*</span></h1><p class="subcopy">Ask questions grounded in Aranya Studios' stored records.</p></div><span class="live-dot">Company data connected</span></div>
+        <div class="chat-shell"><div class="chat-top"><span class="copilot-avatar">*</span><div><strong>EcoCopilot AI</strong><small>ESG analyst for Aranya Studios</small></div></div><div id="chat-messages" class="chat-messages"><div class="message bot"><span class="copilot-avatar">*</span><div><p>Hi Rohan. I can answer from the documents currently stored in this workspace.</p><p>What would you like to explore?</p></div></div></div><div class="prompt-chips"><button>What is my biggest emission source?</button><button>How can we reduce electricity use?</button><button>Summarise our ESG readiness</button></div><form class="chat-input" id="chat-form"><input id="chat-input" placeholder="Ask about emissions, compliance or savings" autocomplete="off"><button aria-label="Send">Send</button></form><p class="chat-note">The offline copilot uses the same records and calculated factors as the dashboard.</p></div>
+      </section>
+
+      <section id="facilities" class="view simple-view"><p class="eyebrow">MULTI-SITE VIEW</p><h1>Facilities</h1><div class="facility-card"><span class="facility-pin">A</span><div><h2>Aranya Studios - Ahmedabad</h2><p>Primary manufacturing facility.</p></div><span class="status complete">Reporting current</span></div></section>
+      <section id="suppliers" class="view simple-view"><p class="eyebrow">SUPPLY CHAIN</p><h1>Supplier ESG evaluation</h1><div class="facility-card"><span class="score-pill">A-</span><div><h2>Supplier evaluation workspace</h2><p>Capture supplier invoices here to begin a data-backed assessment.</p></div><button class="secondary" data-view="documents">Add supplier invoice</button></div></section>
+      <section id="settings" class="view simple-view"><p class="eyebrow">WORKSPACE</p><h1>Settings</h1><div class="facility-card"><span class="facility-pin">O</span><div><h2>Company profile</h2><p>Aranya Studios - Textile &amp; apparel - Gujarat</p></div><button class="secondary">Demo workspace</button></div></section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Ready</div>
+  <div id="report-modal" class="modal" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="close-modal" aria-label="Close report dialog">x</button><span class="copilot-avatar">*</span><h2 id="modal-title">Your ESG report is ready</h2><p id="modal-copy">Your PDF has been generated from the current workspace data.</p><a class="primary report-download" id="report-download" href="#">Download PDF</a></div></div>
+  <svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="grad1" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#38b879" stop-opacity=".17"/><stop offset="1" stop-color="#38b879" stop-opacity="0"/></linearGradient></defs></svg>
+  <script src="app.js"></script>
+</body>
+</html>
